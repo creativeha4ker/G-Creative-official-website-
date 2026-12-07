@@ -13,7 +13,7 @@ function renderTracks(items){
   const title=document.createElement('h3');title.textContent=song.title;
   const meta=document.createElement('p');meta.textContent=(song.artist||'G-Creative')+' • '+(song.genre||'Music');
   const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=song.audio_url||song.audio_key||'';
-  const download=document.createElement('a');download.className='download';download.href=song.audio_url||song.audio_key||'#';download.download='';download.textContent=lang==='ha'?'Sauke waƙa':'Download';
+  const download=document.createElement('a');download.className='download';download.href=API_BASE+'/api/download/'+encodeURIComponent(song.id);download.textContent=lang==='ha'?'Sauke waƙa':'Download';download.setAttribute('aria-label',(lang==='ha'?'Sauke waƙar ':'Download ')+song.title);
   card.append(cover,title,meta,audio,download);root.append(card);
  });
 }
